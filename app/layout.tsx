@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Be_Vietnam_Pro, JetBrains_Mono } from 'next/font/google';
 import { cn } from '@/lib/utils';
+import { getSiteUrl } from '@/lib/site';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ThemeToggle } from '@/components/theme-toggle';
 import './globals.css';
@@ -19,6 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: 'Nguyễn Ngọc Tuấn – Portfolio',
     template: '%s · Nguyễn Ngọc Tuấn',
@@ -48,7 +50,7 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md transition-colors duration-300">
-            <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3.5">
+            <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3.5">
               <Link href="/" className="flex items-center gap-3 rounded-lg p-0.5">
                 <svg
                   className="h-8 w-10 shrink-0"
@@ -85,7 +87,7 @@ export default function RootLayout({
 
               <nav
                 aria-label="Điều hướng chính"
-                className="hidden items-center gap-6 text-sm text-muted-foreground md:flex"
+                className="order-3 flex w-full items-center gap-5 overflow-x-auto pb-1 text-sm whitespace-nowrap text-muted-foreground md:order-none md:w-auto md:gap-6 md:overflow-visible md:pb-0"
               >
                 <Link
                   href="/"
@@ -128,7 +130,7 @@ export default function RootLayout({
           <footer className="border-t py-6 transition-colors duration-300">
             <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-5 text-xs text-muted-foreground sm:flex-row">
               <span>
-                © 2026 Nguyễn Ngọc Tuấn · Khoa Vật lý – Vật lý kỹ thuật, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM
+                © 2026 Nguyễn Ngọc Tuấn · Vật lý tin học, Trường Đại học Khoa học tự nhiên, ĐHQG-HCM
               </span>
               <span className="font-mono">PHY10615 · Portfolio v3</span>
             </div>
