@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| 🌐 **Link production (Vercel)** | [https://portfolio-next-silk-alpha.vercel.app] |
+| 🌐 **Link production (Vercel)** | https://portfolio-next-silk-alpha.vercel.app |
 | 📦 **GitHub** | https://github.com/ngoctuan-hcmus/portfolio-next |
 | 🔗 Bản trước (BT3, React + Vite) | https://portfolio-react-seven-delta-25.vercel.app |
 
@@ -78,7 +78,7 @@ Các phần còn lại (kể cả `CircularAvatar`, `OpticalMedallions`, `Projec
 ## Công nghệ & Nguồn tư liệu
 
 - **Framework & UI:** Next.js 16.4 (App Router, Turbopack), React 19, TypeScript strict (không dùng `any`), Tailwind CSS v4, shadcn/ui (`button`, `card`, `dialog`), Lucide icons
-- **Font & Tối ưu:** Font chính `Times New Roman` chuẩn dấu tiếng Việt + `JetBrains Mono` (`next/font/google`) cho số liệu/mã môn, tối ưu ảnh bằng `next/image`, `next-themes` cho Sáng/Tối
+- **Font & Tối ưu:** ont chính không chân Be Vietnam Pro (next/font/google) kết hợp Times New Roman cho chữ nhấn/trích dẫn chuẩn dấu tiếng Việt + `JetBrains Mono` (`next/font/google`) cho số liệu/mã môn, tối ưu ảnh bằng `next/image`, `next-themes` cho Sáng/Tối
 - **Nguồn ảnh mở (Wikimedia Commons):** 5 ảnh minh họa đồ án kỹ thuật (`project-thermal.jpg`, `project-pcb.jpg`, `project-plc.jpg`, `project-arduino.jpg`, `project-ecg.jpg`) và logo ĐH KHTN ĐHQG-HCM (`hcmus-logo.png`) lưu nội bộ tại `public/images/`
 
 ## Chạy dự án
