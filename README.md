@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| 🌐 **Link production (Vercel)** | [ĐIỀN LINK VERCEL PRODUCTION SAU KHI DEPLOY] |
+| 🌐 **Link production (Vercel)** | [https://portfolio-next-silk-alpha.vercel.app] |
 | 📦 **GitHub** | https://github.com/ngoctuan-hcmus/portfolio-next |
 | 🔗 Bản trước (BT3, React + Vite) | https://portfolio-react-seven-delta-25.vercel.app |
 
