@@ -14,6 +14,8 @@ export type Project = {
   role: string;
   group: ProjectGroup;
   tags: string[];
+  image: string;
+  imageAlt: string;
   highlights: string[];
   summary: string;
 };
@@ -37,6 +39,8 @@ export const projects: Project[] = [
     role: 'Mô phỏng số & Phân tích dữ liệu',
     group: 'Mô phỏng',
     tags: ['Matlab', 'Mô phỏng', 'Data'],
+    image: '/images/project-thermal.jpg',
+    imageAlt: 'Ảnh chụp camera nhiệt hồng ngoại đo phân bố nhiệt trên linh kiện điện tử',
     highlights: [
       'Mô hình hoá phương trình truyền nhiệt trạng thái dừng và quá độ',
       'So sánh 3 hình dạng cánh tản nhiệt nhôm theo diện tích bề mặt',
@@ -55,6 +59,8 @@ export const projects: Project[] = [
     role: 'Thiết kế phần cứng',
     group: 'Phần cứng',
     tags: ['Phần cứng', 'CAD', 'SnapMagic'],
+    image: '/images/project-pcb.jpg',
+    imageAlt: 'Bo mạch in PCB 2 lớp hoàn thiện với đường mạch đồng và pad linh kiện',
     highlights: [
       'Thiết kế khối nguồn ổn áp tuyến tính và bảo vệ ngược cực',
       'Quản lý thư viện linh kiện chuẩn trên SnapMagic & CAD',
@@ -73,6 +79,8 @@ export const projects: Project[] = [
     role: 'Lập trình điều khiển tự động',
     group: 'Tự động hoá',
     tags: ['PLC', 'Tự động hoá'],
+    image: '/images/project-plc.jpg',
+    imageAlt: 'Tủ mô-đun PLC công nghiệp Siemens phục vụ điều khiển tự động hoá',
     highlights: [
       'Chu trình khởi động, dừng khẩn cấp (E-Stop) và đếm sản phẩm tự động',
       'Xử lý chống dội tín hiệu cảm biến khi băng tải chạy liên tục',
@@ -86,15 +94,17 @@ export const projects: Project[] = [
     slug: 'tram-quan-trac-moi-truong',
     title: 'Trạm quan trắc môi trường thời gian thực',
     description:
-      'Đọc dữ liệu cảm biến nhiệt độ/ánh sáng từ vi điều khiển Arduino bằng C++, truyền về giao diện web hiển thị biểu đồ theo thời gian thực.',
+      'Đọc dữ liệu cảm biến nhiệt độ và ánh sáng từ vi điều khiển Arduino bằng C++, truyền về giao diện web hiển thị biểu đồ trực quan.',
     year: '2026',
     role: 'Nhúng & Giao diện Web',
     group: 'Nhúng & Web',
     tags: ['Web', 'C++', 'Arduino'],
+    image: '/images/project-arduino.jpg',
+    imageAlt: 'Mạch Arduino Uno kết nối cảm biến trên breadboard trong hệ thống đo',
     highlights: [
       'Lấy mẫu cảm biến LM35 và LDR ổn định theo chu kỳ cố định',
-      'Giao tiếp dữ liệu có định dạng chuẩn để web vẽ đồ thị SVG',
-      'Cảnh báo ngưỡng nhiệt độ vượt mức an toàn',
+      'Giao tiếp dữ liệu theo định dạng chuẩn để web vẽ đồ thị SVG',
+      'Cảnh báo khi nhiệt độ vượt mức an toàn',
     ],
     summary:
       'Trạm đo thu thập điện áp tương tự từ cảm biến LM35 và quang trở LDR theo chu kỳ đều đặn, chuyển đổi sang đơn vị °C và lux trên vi điều khiển rồi trực quan hoá qua đồ thị SVG trên nền web.',
@@ -109,6 +119,8 @@ export const projects: Project[] = [
     role: 'Xử lý tín hiệu số',
     group: 'Xử lý tín hiệu',
     tags: ['Python', 'Xử lý tín hiệu', 'Data'],
+    image: '/images/project-ecg.jpg',
+    imageAlt: 'Màn hình hiển thị dạng sóng tín hiệu điện tâm đồ ECG theo thời gian thực',
     highlights: [
       'Khử nhiễu tần số 50 Hz và trôi đường nền tần số thấp (< 0.5 Hz)',
       'Phát hiện đỉnh R giúp ước lượng nhịp tim tự động',

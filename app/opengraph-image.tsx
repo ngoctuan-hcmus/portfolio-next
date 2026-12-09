@@ -13,16 +13,37 @@ export default function OpengraphImage() {
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'center',
-          padding: 80,
-          background: '#FAF9F6',
-          color: '#111110',
+          justifyContent: 'space-between',
+          padding: 76,
+          background: '#FFF8ED',
+          color: '#1B1A18',
+          borderTop: '12px solid #1D62E0',
         }}
       >
-        <div style={{ fontSize: 28, color: '#B44314' }}>Portfolio v3 · Next.js</div>
-        <div style={{ fontSize: 88, fontWeight: 700, marginTop: 16 }}>Nguyễn Ngọc Tuấn</div>
-        <div style={{ fontSize: 34, marginTop: 24, color: '#57534e' }}>
-          Vật lý tin học · Trường Đại học Khoa học tự nhiên, ĐHQG-HCM
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div
+            style={{
+              width: 48,
+              height: 4,
+              background: '#1D62E0',
+            }}
+          />
+          <div style={{ fontSize: 26, fontWeight: 700, color: '#1D62E0' }}>
+            PORTFOLIO · VẬT LÝ TIN HỌC · HCMUS
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: 78, fontWeight: 700, color: '#2273F3' }}>
+            NGUYỄN NGỌC TUẤN
+          </div>
+          <div style={{ fontSize: 34, marginTop: 18, color: '#57524B' }}>
+            Trường Đại học Khoa học tự nhiên, ĐHQG-HCM · Mô phỏng, Nhúng &amp; Web
+          </div>
+        </div>
+
+        <div style={{ fontSize: 24, color: '#57524B' }}>
+          github.com/ngoctuan-hcmus · PHY10615
         </div>
       </div>
     ),

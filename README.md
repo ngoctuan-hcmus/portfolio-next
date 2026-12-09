@@ -9,11 +9,11 @@
 | 📦 **GitHub** | https://github.com/ngoctuan-hcmus/portfolio-next |
 | 🔗 Bản trước (BT3, React + Vite) | https://portfolio-react-seven-delta-25.vercel.app |
 
-Portfolio cá nhân xây bằng **Next.js 16 (App Router) + TypeScript strict + Tailwind CSS v4 + shadcn/ui**, có dark mode (`next-themes`), render sẵn trên server để tối ưu SEO.
+Portfolio cá nhân xây bằng **Next.js 16 (App Router) + TypeScript strict + Tailwind CSS v4 + shadcn/ui**, có chế độ Sáng/Tối (`next-themes`), tối ưu `next/image` và render sẵn trên server để tối ưu SEO.
 
 ## Ảnh chụp màn hình
 
-| Light | Dark |
+| Chế độ Sáng | Chế độ Tối |
 |---|---|
 | ![Trang chủ light](docs/home-light.png) | ![Trang chủ dark](docs/home-dark.png) |
 
@@ -24,44 +24,46 @@ Portfolio cá nhân xây bằng **Next.js 16 (App Router) + TypeScript strict + 
 ```mermaid
 graph TD
     L["app/layout.tsx · Server<br/>Header, Footer, ThemeProvider"]
-    L --> H["/ · Server<br/>Hero, dự án nổi bật, repo GitHub"]
-    L --> A["/about · Server"]
-    L --> P["/projects · Server<br/>lọc bằng ?group="]
+    L --> H["/ · Server<br/>Hero, 4 đồ án tiêu biểu, repo GitHub"]
+    L --> A["/about · Server<br/>Hồ sơ, kỹ năng, hành trình"]
+    L --> P["/projects · Server<br/>banner cá nhân + lọc ?group="]
     L --> LAB["/lab · Server"]
-    L --> C["/contact · Server"]
+    L --> C["/contact · Server<br/>logo HCMUS + thông tin"]
     L --> NF["not-found.tsx · 404"]
     P --> D["/projects/[slug] · Server<br/>generateMetadata + notFound()"]
     LAB --> LC(["LabChart · Client"])
     C --> CF(["ContactForm · Client"])
     P --> PQ(["ProjectQuickView · Client<br/>shadcn Dialog"])
     L --> TT(["ThemeToggle · Client"])
+    L --> NL(["NavLinks · Client"])
 ```
 
 | Route | Loại | Mô tả |
 |---|---|---|
-| `/` | Server | Giới thiệu ngắn, 3 dự án nổi bật, 6 repo GitHub mới nhất (fetch trên server, cache 10 phút) |
-| `/about` | Server | Giới thiệu, kỹ năng, hành trình BT1 → BT3 → BT4 |
-| `/projects` | Server | Danh sách 5 dự án, lọc theo nhóm bằng `?group=` (đọc qua `await searchParams`) |
-| `/projects/[slug]` | Server (SSG) | Chi tiết dự án; `generateStaticParams`, `generateMetadata` (title + description), `await params`, `notFound()` |
-| `/lab` | Server + Client | Biểu đồ tương tác LM35 / LDR |
-| `/contact` | Server + Client | Form liên hệ có kiểm tra dữ liệu |
+| `/` | Server | Hero chân dung tròn + tên xanh cobalt, trích dẫn + 3 huy hiệu SVG, 4 dự án tiêu biểu với ảnh thực tế, 6 repo GitHub mới nhất (fetch trên server, cache 10 phút) |
+| `/about` | Server | Hồ sơ cá nhân, ảnh chân dung tròn (`CircularAvatar`), bảng kỹ năng, hành trình BT1 → BT3 → BT4 |
+| `/projects` | Server | Thanh tiêu đề nền ảnh cá nhân chìm dưới lớp chữ + danh sách 5 dự án, lọc theo nhóm bằng `?group=` (đọc qua `await searchParams`) |
+| `/projects/[slug]` | Server (SSG) | Chi tiết từng dự án kèm ảnh thực tế; `generateStaticParams`, `generateMetadata` (`title` + `description`), `await params`, `notFound()` |
+| `/lab` | Server + Client | Biểu đồ tương tác LM35 / LDR trong khung shadcn `Card` |
+| `/contact` | Server + Client | Logo ĐH KHTN ĐHQG-HCM PNG nền trong suốt, thông tin liên hệ và form kiểm tra hợp lệ phía trình duyệt |
 | `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | Tự sinh | SEO: `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx` |
 
 URL không tồn tại (ví dụ `/projects/khong-ton-tai`) hiển thị `app/not-found.tsx` và trả về **HTTP 404 thật** (kiểm tra ở DevTools → Network).
 
 ## Server Component và Client Component
 
-Mặc định mọi file là **Server Component**. `layout.tsx` và các `page.tsx` **không** có `'use client'`. Chỉ 5 component nhỏ ("đảo" client) cần `'use client'`:
+Mặc định mọi file là **Server Component**. `layout.tsx` và tất cả các `page.tsx` đều **không** có `'use client'`. Chỉ 6 component nhỏ ("đảo" client) cần `'use client'`:
 
 | Component | Vì sao phải là Client Component |
 |---|---|
+| `components/nav-links.tsx` | Dùng hook `usePathname` để đánh dấu mục menu đang mở mà vẫn giữ `app/layout.tsx` là Server Component |
 | `components/theme-provider.tsx` | Bọc `NextThemesProvider` (React Context) để `app/layout.tsx` vẫn giữ được là Server Component |
-| `components/theme-toggle.tsx` | Dùng hook `useTheme` của `next-themes` và sự kiện `onClick` để đổi giao diện sáng/tối |
+| `components/theme-toggle.tsx` | Dùng hook `useTheme` của `next-themes` và sự kiện `onClick` để chuyển giao diện Sáng (khung vàng nhạt) / Tối (khung xám) |
 | `components/lab-chart.tsx` | Dùng `useState` (chọn cảm biến, số điểm, điểm đang chọn) và sự kiện `onClick`/`onChange`/`onFocus` |
 | `components/contact-form.tsx` | Dùng `useState` cho ô nhập, `onSubmit` và hiển thị lỗi kiểm tra dữ liệu |
 | `components/project-quick-view.tsx` | shadcn `Dialog` (Radix) cần state mở/đóng và xử lý bàn phím trên trình duyệt |
 
-Các phần còn lại chạy trên server: lấy dữ liệu GitHub bằng `fetch` (`lib/github.ts`), render danh sách dự án, trang chi tiết, sitemap. Lợi ích: HTML đầy đủ nội dung ngay khi tải (xem bằng *View Source*), ít JavaScript gửi xuống trình duyệt, công cụ tìm kiếm đọc được.
+Các phần còn lại (kể cả `CircularAvatar`, `OpticalMedallions`, `ProjectCard`, lấy dữ liệu GitHub bằng `fetch` trong `lib/github.ts`, render trang chi tiết, sitemap) đều chạy trên server. Lợi ích: HTML có sẵn nội dung ngay khi tải (xem bằng *View Source*), giảm JavaScript gửi xuống trình duyệt và công cụ tìm kiếm đọc được ngay.
 
 > Quy tắc: đẩy `'use client'` xuống component lá nhỏ nhất có tương tác, không đặt ở `layout.tsx` hay `page.tsx`.
 
@@ -71,14 +73,13 @@ Các phần còn lại chạy trên server: lấy dữ liệu GitHub bằng `fet
 |---|---|---|---|
 | `/`, `/about`, `/projects`, `/projects/[slug]`, `/lab`, `/contact` | 100 | 100 | 100 |
 
-(Đo trên bản `next build` + `next start`, cập nhật lại số liệu trên link Vercel ở phần ảnh chụp.)
+(Chụp lại ảnh thực tế trên bản Vercel production và đặt vào thư mục `docs/`.)
 
-## Công nghệ
+## Công nghệ & Nguồn tư liệu
 
-- Next.js 16.4 (App Router, Turbopack), React 19, TypeScript strict (không dùng `any`)
-- Tailwind CSS v4, shadcn/ui (`button`, `card`, `dialog`), Lucide icons
-- `next/font` (Be Vietnam Pro, JetBrains Mono), `next/image`
-- `next-themes` cho dark mode (không nhấp nháy, `suppressHydrationWarning` trên `<html>`)
+- **Framework & UI:** Next.js 16.4 (App Router, Turbopack), React 19, TypeScript strict (không dùng `any`), Tailwind CSS v4, shadcn/ui (`button`, `card`, `dialog`), Lucide icons
+- **Font & Tối ưu:** Font chính `Times New Roman` chuẩn dấu tiếng Việt + `JetBrains Mono` (`next/font/google`) cho số liệu/mã môn, tối ưu ảnh bằng `next/image`, `next-themes` cho Sáng/Tối
+- **Nguồn ảnh mở (Wikimedia Commons):** 5 ảnh minh họa đồ án kỹ thuật (`project-thermal.jpg`, `project-pcb.jpg`, `project-plc.jpg`, `project-arduino.jpg`, `project-ecg.jpg`) và logo ĐH KHTN ĐHQG-HCM (`hcmus-logo.png`) lưu nội bộ tại `public/images/`
 
 ## Chạy dự án
 
@@ -93,13 +94,20 @@ npm run start
 
 ## Cấu trúc thư mục
 
-```
+```text
 app/
-  layout.tsx, page.tsx, not-found.tsx
+  layout.tsx, page.tsx, not-found.tsx, globals.css
   about/  projects/  projects/[slug]/  lab/  contact/
   sitemap.ts  robots.ts  opengraph-image.tsx  icon.svg
-components/   theme-toggle, lab-chart, contact-form, project-card, project-quick-view, ui/
-lib/          projects.ts, measurements.ts, github.ts, site.ts
+components/
+  circular-avatar.tsx  optical-medallions.tsx  nav-links.tsx
+  theme-provider.tsx   theme-toggle.tsx        lab-chart.tsx
+  contact-form.tsx     project-card.tsx        project-quick-view.tsx
+  ui/
+lib/
+  projects.ts  measurements.ts  github.ts  site.ts  utils.ts
+public/
+  NgocTuandz.jpg  images/
 AGENTS.md     luật dự án cho trợ lý AI
 AI_LOG.md     nhật ký sử dụng AI (Mức 3)
 ```
