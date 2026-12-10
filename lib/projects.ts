@@ -134,3 +134,35 @@ export const projects: Project[] = [
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
+export function normalizeVietnamese(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+}
+
+export function filterProjects(options: {
+  group?: ProjectGroup;
+  query?: string;
+}): Project[] {
+  const keyword = normalizeVietnamese(options.query?.trim() ?? '');
+
+  return projects.filter((project) => {
+    const matchGroup = !options.group || project.group === options.group;
+    if (!keyword) return matchGroup;
+
+    const haystack = normalizeVietnamese(
+      [
+        project.title,
+        project.description,
+        project.summary,
+        project.group,
+        project.role,
+        ...project.tags,
+      ].join(' '),
+    );
+
+    return matchGroup && haystack.includes(keyword);
+  });
+}

@@ -127,6 +127,10 @@ export default async function Home() {
             </a>
             .
           </p>
+        ) : repos.length === 0 ? (
+          <p className="mt-5 border bg-card p-5 text-[15px] text-muted-foreground" role="status">
+            Chưa có kho mã nguồn công khai nào.
+          </p>
         ) : (
           <ul className="mt-5 divide-y border-y">
             {repos.map((repo) => (

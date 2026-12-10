@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ProjectCard } from '@/components/project-card';
-import { projectGroups, projects } from '@/lib/projects';
+import { ProjectSearch } from '@/components/project-search';
+import { Button } from '@/components/ui/button';
+import { filterProjects, projectGroups, projects, type ProjectGroup } from '@/lib/projects';
 import { cn } from '@/lib/utils';
 
 /* Ảnh nền cho thanh tiêu đề trang Dự án — đặt trong thư mục public/ */
-const PROJECTS_BANNER_IMAGE = '/NgocTuandz1.jpg';
+const PROJECTS_BANNER_IMAGE = '/NgocTuandz.jpg';
 
 export const metadata: Metadata = {
   title: 'Dự án',
@@ -15,14 +17,42 @@ export const metadata: Metadata = {
 };
 
 type Props = {
-  searchParams: Promise<{ group?: string }>;
+  searchParams: Promise<{ group?: string; q?: string }>;
 };
 
+function buildProjectsHref(nextGroup?: ProjectGroup, nextQuery?: string): string {
+  const params = new URLSearchParams();
+  if (nextGroup) params.set('group', nextGroup);
+  if (nextQuery) params.set('q', nextQuery);
+  const qs = params.toString();
+  return qs ? `/projects?${qs}` : '/projects';
+}
+
 export default async function ProjectsPage({ searchParams }: Props) {
-  const { group } = await searchParams;
+  const { group, q } = await searchParams;
   const activeGroup = projectGroups.find((g) => g === group);
-  const shown = activeGroup ? projects.filter((p) => p.group === activeGroup) : projects;
-  const hasSpotlight = !activeGroup && shown.length === 5;
+  const rawQuery = typeof q === 'string' ? q.trim() : '';
+  const shown = filterProjects({ group: activeGroup, query: rawQuery });
+  const hasActiveFilter = Boolean(activeGroup || rawQuery);
+  const hasSpotlight = !activeGroup && !rawQuery && shown.length === projects.length;
+
+  let statusText = `Tất cả · ${shown.length} dự án`;
+  if (activeGroup && rawQuery) {
+    statusText = `Tìm thấy ${shown.length} / ${projects.length} dự án trong "${activeGroup}" cho "${rawQuery}"`;
+  } else if (rawQuery) {
+    statusText = `Tìm thấy ${shown.length} / ${projects.length} dự án cho "${rawQuery}"`;
+  } else if (activeGroup) {
+    statusText = `${activeGroup} · ${shown.length} dự án`;
+  }
+
+  let emptyMessage = 'Chưa có dự án nào phù hợp.';
+  if (activeGroup && rawQuery) {
+    emptyMessage = `Không tìm thấy dự án nào khớp với từ khoá "${rawQuery}" trong nhóm "${activeGroup}".`;
+  } else if (rawQuery) {
+    emptyMessage = `Không tìm thấy dự án nào khớp với từ khoá "${rawQuery}".`;
+  } else if (activeGroup) {
+    emptyMessage = `Chưa có dự án nào trong nhóm "${activeGroup}".`;
+  }
 
   const tabClass = (active: boolean) =>
     cn(
@@ -76,32 +106,55 @@ export default async function ProjectsPage({ searchParams }: Props) {
       </section>
 
       <div className="mx-auto max-w-5xl px-5 pt-8 pb-12">
-        <nav aria-label="Lọc dự án theo nhóm" className="flex flex-wrap gap-2">
-          <Link
-            href="/projects"
-            aria-current={activeGroup ? undefined : 'page'}
-            className={tabClass(!activeGroup)}
-          >
-            Tất cả ({projects.length})
-          </Link>
-          {projectGroups.map((g) => (
-            <Link
-              key={g}
-              href={`/projects?group=${encodeURIComponent(g)}`}
-              aria-current={g === activeGroup ? 'page' : undefined}
-              className={tabClass(g === activeGroup)}
-            >
-              {g}
-            </Link>
-          ))}
-        </nav>
+        <div className="space-y-3.5">
+          <ProjectSearch initialQuery={rawQuery} activeGroup={activeGroup} />
 
-        <p className="mt-6 text-[13px] font-semibold text-muted-foreground" role="status">
-          {activeGroup ? `${activeGroup} · ${shown.length} dự án` : `Tất cả · ${shown.length} dự án`}
-        </p>
+          <nav aria-label="Lọc dự án theo nhóm" className="flex flex-wrap gap-2">
+            <Link
+              href={buildProjectsHref(undefined, rawQuery)}
+              aria-current={activeGroup ? undefined : 'page'}
+              className={tabClass(!activeGroup)}
+            >
+              Tất cả ({projects.length})
+            </Link>
+            {projectGroups.map((g) => (
+              <Link
+                key={g}
+                href={buildProjectsHref(g, rawQuery)}
+                aria-current={g === activeGroup ? 'page' : undefined}
+                className={tabClass(g === activeGroup)}
+              >
+                {g}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <div
+          className="mt-6 flex flex-wrap items-center justify-between gap-2 text-[13px] font-semibold text-muted-foreground"
+          role="status"
+        >
+          <span>{statusText}</span>
+          {hasActiveFilter ? (
+            <Link
+              href="/projects"
+              className="text-primary underline underline-offset-4 hover:opacity-80"
+            >
+              Xoá bộ lọc
+            </Link>
+          ) : null}
+        </div>
 
         {shown.length === 0 ? (
-          <p className="mt-6 text-[15px]">Chưa có dự án nào trong nhóm này.</p>
+          <div className="mt-5 border bg-card p-8 text-center">
+            <p className="text-[16px] font-semibold">{emptyMessage}</p>
+            <p className="mt-1.5 text-[14px] text-muted-foreground">
+              Thử từ khoá khác (ví dụ: Matlab, PCB, PLC, Arduino, ECG) hoặc đặt lại bộ lọc.
+            </p>
+            <Button asChild variant="outline" className="mt-5 rounded-sm">
+              <Link href="/projects">Xoá bộ lọc</Link>
+            </Button>
+          </div>
         ) : (
           <ul className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
             {shown.map((project, index) => {
