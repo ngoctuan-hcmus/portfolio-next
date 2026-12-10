@@ -8,7 +8,7 @@ import { filterProjects, projectGroups, projects, type ProjectGroup } from '@/li
 import { cn } from '@/lib/utils';
 
 /* Ảnh nền cho thanh tiêu đề trang Dự án — đặt trong thư mục public/ */
-const PROJECTS_BANNER_IMAGE = '/NgocTuandz.jpg';
+const PROJECTS_BANNER_IMAGE = '/NgocTuandz1.jpg';
 
 export const metadata: Metadata = {
   title: 'Dự án',
